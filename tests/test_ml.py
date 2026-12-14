@@ -86,3 +86,40 @@ def test_precision_recall_handles_zero_division():
 def test_f1_uses_harmonic_mean():
     assert ml_utils.f1(0.667, 0.5) == 0.572
     assert ml_utils.f1(0.0, 0.0) == 0.0
+
+def test_load_raw_returns_dataframe():
+    raw = prep.load_raw("data/customers.csv")
+    assert isinstance(raw, pd.DataFrame)
+
+
+def test_clean_text_removes_special_characters():
+    assert tickets.clean_text("Hello!!! WORLD 123") == "hello world 123"
+
+
+def test_encode_labels_invalid_value_raises_error():
+    with pytest.raises(KeyError):
+        ml_utils.encode_labels(["maybe"])
+
+
+def test_train_split_has_correct_sizes(customers):
+    X_train, X_test, y_train, y_test = train.split_data(customers)
+    assert len(X_train) == 450
+    assert len(X_test) == 150
+
+
+def test_churn_rate_by_returns_series(customers):
+    result = prep.churn_rate_by(customers, "plan")
+    assert isinstance(result, pd.Series)
+    assert len(result) > 0
+
+def test_load_raw_reads_temporary_csv(tmp_path):
+    csv_path = tmp_path / "sample.csv"
+    csv_path.write_text(
+        "customer_id,name\n1,Ana\n",
+        encoding="utf-8"
+    )
+
+    result = prep.load_raw(csv_path)
+
+    assert list(result.columns) == ["customer_id", "name"]
+    assert result.iloc[0]["name"] == "Ana"
