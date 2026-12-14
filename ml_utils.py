@@ -63,12 +63,15 @@ def precision_recall(y_true, y_pred):
     return round(precision, 3), round(recall, 3)
 
 
-
 def f1(precision, recall):
     """F1 = the harmonic mean of precision and recall. 0.0 when both are 0."""
     if precision + recall == 0:
         return 0.0
-    return round((precision + recall) / 2, 3)
+
+    return round(
+        (2 * precision * recall) / (precision + recall), 3
+    )
+
 
 def test_apply_threshold_boundary_and_custom_threshold():
     assert ml_utils.apply_threshold(
