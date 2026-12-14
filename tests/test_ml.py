@@ -57,3 +57,11 @@ def test_split_and_scale_fits_only_training_data():
     assert len(X_test) == 10
     assert sum(y_test) == 3
     assert X_train.mean(axis=0) == pytest.approx([0, 0], abs=1e-6)
+
+    def test_apply_threshold_boundary_and_custom_threshold():
+      assert ml_utils.apply_threshold([0.3, 0.29, 0.71], threshold=0.3) == [1, 0, 1]
+
+def test_apply_threshold_boundary_and_custom_threshold():
+    assert ml_utils.apply_threshold(
+        [0.3, 0.29, 0.71], threshold=0.3
+    ) == [1, 0, 1]

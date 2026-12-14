@@ -29,11 +29,11 @@ def split_and_scale(X, y, test_size=0.25, seed=42):
 
     return X_train_scaled, X_test_scaled, y_train, y_test, scaler
 
-
-
 def apply_threshold(probabilities, threshold=0.5):
     """Return 1 when the churn probability is AT LEAST the threshold, else 0."""
-    return [1 if p > threshold else 0 for p in probabilities]
+    return [1 if p >= threshold else 0 for p in probabilities]
+
+
 
 
 def confusion_counts(y_true, y_pred):
@@ -64,3 +64,8 @@ def f1(precision, recall):
     if precision + recall == 0:
         return 0.0
     return round((precision + recall) / 2, 3)
+
+def test_apply_threshold_boundary_and_custom_threshold():
+    assert ml_utils.apply_threshold(
+        [0.3, 0.29, 0.71], threshold=0.3
+    ) == [1, 0, 1]
